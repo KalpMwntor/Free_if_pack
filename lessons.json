@@ -1,0 +1,209 @@
+{
+ "module": "Free_Starter_Pack",
+ "chapter": "Free Starter Pack",
+ "course": "SHEET SMART",
+ "lessons": [
+  {
+   "n": 1,
+   "title": "Comparative Operators",
+   "base": "Free_Starter_Pack_01_Comparative_Operators",
+   "tutorial": "Free_Starter_Pack_01_Comparative_Operators.mp4",
+   "notes": {
+    "summary": "This lesson introduces comparative operators in Excel as the foundation for logical checks and formulas. It covers six comparative operators (less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to) that return TRUE or FALSE values. The lesson sets the stage for learning the IF function by explaining how these operators enable condition-based calculations in Excel.",
+    "key_points": [
+     "Comparative operators in Excel return TRUE or FALSE values, which are logical data types.",
+     "There are six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to.",
+     "Logical checks using comparative operators form the basis for logical functions in Excel.",
+     "The IF function has three portions: the condition, the true result, and the false result, separated by commas.",
+     "Missing commas in the IF function syntax will cause Excel to return errors."
+    ],
+    "description": "This lesson covers comparative operators in Excel, which return TRUE or FALSE values for use in logical formulas. Learn about the six comparison operators and how they form the foundation for the IF function. The lesson explains the basic structure of the IF function with its three components separated by commas.",
+    "quiz": [
+     {
+      "question": "What type of value do comparative operators return in Excel?",
+      "options": [
+       "Error messages",
+       "Numbers only",
+       "TRUE or FALSE",
+       "Text strings"
+      ],
+      "answer_index": 2,
+      "explanation": "Comparative operators return logical data types, which are TRUE or FALSE values."
+     },
+     {
+      "question": "How many comparative operators are introduced in this lesson?",
+      "options": [
+       "Four",
+       "Five",
+       "Six",
+       "Three"
+      ],
+      "answer_index": 2,
+      "explanation": "The lesson introduces six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to."
+     },
+     {
+      "question": "How many portions does the IF function have?",
+      "options": [
+       "Three",
+       "Two",
+       "Five",
+       "Four"
+      ],
+      "answer_index": 0,
+      "explanation": "The IF function has three portions: the condition, the true result, and the false result."
+     },
+     {
+      "question": "What separates the three portions of the IF function?",
+      "options": [
+       "Semicolons",
+       "Periods",
+       "Commas",
+       "Spaces"
+      ],
+      "answer_index": 2,
+      "explanation": "Commas separate the condition, true result, and false result in the IF function, and missing them will cause errors."
+     },
+     {
+      "question": "What happens if you miss commas in the IF function syntax?",
+      "options": [
+       "Excel will return errors",
+       "The function will work normally",
+       "Excel will automatically add them",
+       "Excel will ignore the function"
+      ],
+      "answer_index": 0,
+      "explanation": "The lesson explicitly states that without commas, Excel will return errors to you."
+     }
+    ],
+    "flashcards": [
+     {
+      "front": "What type of values do comparative operators return in Excel?",
+      "back": "Comparative operators in Excel return TRUE or FALSE values, which are logical data types."
+     },
+     {
+      "front": "How many comparative operators are there in Excel?",
+      "back": "There are six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to."
+     },
+     {
+      "front": "What do logical checks with comparative operators enable in Excel?",
+      "back": "Logical checks using comparative operators form the basis for logical functions in Excel."
+     },
+     {
+      "front": "What are the three portions of the IF function?",
+      "back": "The IF function has three portions: the condition, the true result, and the false result, separated by commas."
+     },
+     {
+      "front": "What happens if commas are missing in IF function syntax?",
+      "back": "Missing commas in the IF function syntax will cause Excel to return errors."
+     }
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "title": "Basic IF Function",
+   "base": "Free_Starter_Pack_02_Basic_IF_Function",
+   "tutorial": "Free_Starter_Pack_02_Basic_IF_Function.mp4",
+   "notes": {
+    "summary": "This lesson introduces the IF function in Excel to apply conditional logic to calculations. The tutorial demonstrates how to calculate discounts based on sales values: 2% for sales less than 500 and 5% for sales of 500 or more. The lesson shows the syntax of the IF function with logical tests, true values, and false values, and explains how this automates calculations compared to manual entry.",
+    "key_points": [
+     "The IF function allows you to give discounts based on conditions rather than using a standard discount for all entries.",
+     "The IF function syntax consists of three parts: the logical test (condition), the value if true, and the value if false.",
+     "For sales less than 500, a 2% discount is applied; for sales greater than or equal to 500, a 5% discount is applied.",
+     "The formula =IF(G2<500, G2*2%, G2*5%) checks the sales value in G2 and calculates the appropriate discount.",
+     "Using the IF function automates calculations so that changes in data are automatically recalculated without manual intervention.",
+     "The fill handle can be used to copy the IF formula down to other cells to apply the same logic to multiple rows.",
+     "Nested IF functions allow for more complex conditional logic beyond simple two-outcome scenarios."
+    ],
+    "description": "This lesson teaches how to use Excel's IF function to calculate conditional discounts based on sales values. You will learn the three-part syntax of the IF function and how to apply it to automate calculations that change based on specified conditions.",
+    "quiz": [
+     {
+      "question": "What discount percentage should be applied if the sales value is less than 500?",
+      "options": [
+       "2%",
+       "5%",
+       "No discount",
+       "10%"
+      ],
+      "answer_index": 0,
+      "explanation": "According to the condition stated in the lesson, sales less than 500 receive a 2% discount."
+     },
+     {
+      "question": "What would the formula =IF(G2<500, G2*2%, G2*5%) return if G2 contains the value 248?",
+      "options": [
+       "12.40 (248 * 5%)",
+       "4.96 (248 * 2%)",
+       "500",
+       "248"
+      ],
+      "answer_index": 1,
+      "explanation": "Since 248 is less than 500, the condition is true and the formula calculates 248 * 2%, which equals 4.96."
+     },
+     {
+      "question": "What are the three parts of an IF function in the order they appear?",
+      "options": [
+       "Value if true, logical test, value if false",
+       "Cell reference, percentage, condition",
+       "Logical test, value if true, value if false",
+       "Logical test, value if false, value if true"
+      ],
+      "answer_index": 2,
+      "explanation": "The IF function syntax requires the logical test (condition) first, followed by the value if true, then the value if false."
+     },
+     {
+      "question": "What is the main advantage of using the IF function over manually typing percentages for each calculation?",
+      "options": [
+       "The IF function makes the spreadsheet look more colorful",
+       "The IF function uses less computer memory",
+       "Manual typing is not possible in Excel",
+       "Excel automatically recalculates when data changes without manual intervention"
+      ],
+      "answer_index": 3,
+      "explanation": "The lesson emphasizes that using the IF function automates calculations so changes are automatically recalculated, unlike manual entry which requires redoing calculations each time."
+     },
+     {
+      "question": "If a sales value is exactly 500, what discount percentage would be applied according to the condition in the lesson?",
+      "options": [
+       "2%",
+       "0%",
+       "5%",
+       "3.5%"
+      ],
+      "answer_index": 2,
+      "explanation": "The condition specifies 5% discount for sales greater than or equal to 500, so a value of exactly 500 would receive the 5% discount."
+     }
+    ],
+    "flashcards": [
+     {
+      "front": "What advantage does the IF function provide over standard discounts?",
+      "back": "The IF function allows you to apply different discounts based on specific conditions rather than using a single standard discount for all entries."
+     },
+     {
+      "front": "What are the three parts of IF function syntax?",
+      "back": "The IF function consists of three parts: the logical test (condition), the value if true, and the value if false."
+     },
+     {
+      "front": "What discount rates apply for sales below and above 500?",
+      "back": "Sales less than 500 receive a 2% discount, while sales greater than or equal to 500 receive a 5% discount."
+     },
+     {
+      "front": "What does the formula =IF(G2<500, G2*2%, G2*5%) do?",
+      "back": "It checks if the sales value in G2 is less than 500 and calculates either a 2% or 5% discount accordingly."
+     },
+     {
+      "front": "How does the IF function handle data changes?",
+      "back": "The IF function automates calculations so that changes in data are automatically recalculated without requiring manual intervention."
+     },
+     {
+      "front": "How can you apply an IF formula to multiple rows?",
+      "back": "Use the fill handle to copy the IF formula down to other cells, applying the same logic to multiple rows."
+     },
+     {
+      "front": "What do nested IF functions enable?",
+      "back": "Nested IF functions allow for more complex conditional logic beyond simple two-outcome scenarios."
+     }
+    ]
+   }
+  }
+ ]
+}
