@@ -138,26 +138,7 @@ a.chip { text-decoration: none; display: inline-block; }
 </main>
 
 <script>
-const BOOK = {"demo": false, "gated": true, "passMark": 0.7, "lockMode": "quiz", "course": "SHEET SMART", "chapter": "Free Starter Pack", "lessons": [{"n": 1, "title": "Comparative Operators", "description": "This lesson covers comparative operators in Excel, which return TRUE or FALSE values for use in logical formulas. Learn about the six comparison operators and how they form the foundation for the IF function. The lesson explains the basic structure of the IF function with its three components separated by commas.", "tutorial": "Free_Starter_Pack_01_Comparative_Operators.mp4", "youtubeId": "F-joiQCcPxQ", "summary": "Free_Starter_Pack_01_Comparative_Operators_summary.mp4", "flashcards": "Free_Starter_Pack_01_Comparative_Operators_flashcards.mp4", "quiz": "Free_Starter_Pack_01_Comparative_Operators_quiz.html"}, {"n": 2, "title": "Basic IF Function", "description": "This lesson teaches how to use Excel's IF function to calculate conditional discounts based on sales values. You will learn the three-part syntax of the IF function and how to apply it to automate calculations that change based on specified conditions.", "tutorial": "Free_Starter_Pack_02_Basic_IF_Function.mp4", "youtubeId": "mTurpwpNRUg", "summary": "Free_Starter_Pack_02_Basic_IF_Function_summary.mp4", "flashcards": "Free_Starter_Pack_02_Basic_IF_Function_flashcards.mp4", "quiz": "Free_Starter_Pack_02_Basic_IF_Function_quiz.html"}], "downloads": [{"file": "IF_Starter_Practice_Workbook.xlsx", "label": "Practice workbook (follow along)", "rule": "open"}, {"file": "IF_Starter_Solved_Workbook.xlsx", "label": "Solved workbook", "rule": "after-quizzes"}], "welcome": "Free_Starter_Pack_welcome.mp4", "teaser": "Free_Starter_Pack_teaser.mp4", "cta": {"url": "https://wa.me/919225902147?text=Hi%2C%20I%20would%20like%20to%20join%20the%20founding%20batch%20of%20the%20Excel%20course.", "label": "Message us on WhatsApp"}};
-
-// Load the YouTube IFrame Player API only when a tutorial is opened.
-let youtubeApiPromise;
-function loadYouTubeAPI() {
-  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
-  if (youtubeApiPromise) return youtubeApiPromise;
-  youtubeApiPromise = new Promise((resolve, reject) => {
-    const previous = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      if (typeof previous === "function") previous();
-      resolve(window.YT);
-    };
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    script.onerror = () => reject(new Error("YouTube player could not be loaded."));
-    document.head.appendChild(script);
-  });
-  return youtubeApiPromise;
-}
+const BOOK = {"demo":false,"gated":true,"passMark":0.7,"lockMode":"quiz","course":"SHEET SMART","chapter":"Free Starter Pack","lessons":[{"n":1,"title":"Comparative Operators","description":"This lesson covers comparative operators in Excel, which return TRUE or FALSE values based on logical checks. Learn about the six comparison operators and how they serve as the foundation for logical functions like IF. These operators enable conditional logic in spreadsheet formulas.","tutorial":"Free_Starter_Pack_01_Comparative_Operators.mp4","summary":"Free_Starter_Pack_01_Comparative_Operators_summary.mp4","flashcards":"Free_Starter_Pack_01_Comparative_Operators_flashcards.mp4","quiz":"Free_Starter_Pack_01_Comparative_Operators_quiz.html"},{"n":2,"title":"IF Function Format","description":"This lesson covers the format and structure of the IF function in Excel. You will learn about the three required portions of the function and the importance of proper comma placement to avoid errors.","tutorial":"Free_Starter_Pack_02_IF_Function_Format.mp4","summary":"Free_Starter_Pack_02_IF_Function_Format_summary.mp4","flashcards":"Free_Starter_Pack_02_IF_Function_Format_flashcards.mp4","quiz":"Free_Starter_Pack_02_IF_Function_Format_quiz.html"},{"n":3,"title":"Basic IF Function","description":"This lesson teaches how to use Excel's IF function to calculate conditional discounts based on sales values. You will learn the three-part syntax of the IF function and how to apply it to automate calculations that change based on specified conditions.","tutorial":"https://www.youtube.com/watch?v=mTurpwpNRUg","summary":"Free_Starter_Pack_03_Basic_IF_Function_summary.mp4","flashcards":"Free_Starter_Pack_03_Basic_IF_Function_flashcards.mp4","quiz":"Free_Starter_Pack_03_Basic_IF_Function_quiz.html"}],"downloads":[{"file":"IF_Starter_Practice_Workbook.xlsx","label":"Practice workbook (follow along)","rule":"open"},{"file":"IF_Starter_Solved_Workbook.xlsx","label":"Solved workbook","rule":"after-quizzes"}],"welcome":"Free_Starter_Pack_welcome.mp4","teaser":"Free_Starter_Pack_teaser.mp4","cta":{"url":"https://wa.me/919225902147?text=Hi%2C%20I%20would%20like%20to%20join%20the%20founding%20batch%20of%20the%20Excel%20course.","label":"Message us on WhatsApp"}};
 
 const KINDS = [
   { id: "tutorial",   label: "\u25B6 Tutorial",   name: "Tutorial video" },
@@ -342,29 +323,53 @@ function select(idx) {
     m.append(d); stage.append(m);
   } else if (s.kind === "quiz") {
     const f = el("iframe"); f.src = file; f.title = L.title + " quiz"; stage.append(f);
-  } else if (s.kind === "tutorial" && L.youtubeId) {
-    const mount = el("div"); mount.id = "youtube-player-" + idx; mount.style.width = "100%"; mount.style.height = "100%"; stage.append(mount);
-    loadYouTubeAPI().then((YT) => {
-      if (!mount.isConnected || cur !== idx) return;
-      new YT.Player(mount.id, {
-        width: "100%", height: "100%", videoId: L.youtubeId,
-        playerVars: { playsinline: 1, rel: 0 },
-        events: {
-          onStateChange: (event) => { if (event.data === YT.PlayerState.ENDED) complete(idx); },
-          onError: () => {
-            if (!mount.isConnected) return;
-            const m = el("div", "msg");
-            m.append(el("b", "", "Couldn’t load this YouTube video"),
-              el("span", "", "Please check the video’s sharing settings and try again."));
-            stage.append(m);
+  } else if (/^https?:\/\/(www\.)?youtube\.com\/watch\?v=|^https?:\/\/youtu\.be\//i.test(file)) {
+    const videoId = (file.match(/[?&]v=([^&]+)/) || file.match(/youtu\.be\/([^?&]+)/) || [])[1];
+    if (!videoId) {
+      const m = el("div", "msg"); m.append(el("b", "", "Invalid YouTube link"));
+      stage.append(m);
+    } else {
+      const host = el("div");
+      host.id = "youtube-player-" + idx;
+      host.style.width = "100%";
+      host.style.height = "100%";
+      stage.append(host);
+
+      // Mark this lesson complete only when YouTube reports that playback ended.
+      const startYouTubePlayer = () => {
+        if (!window.YT || !window.YT.Player) return;
+        new YT.Player(host.id, {
+          videoId,
+          width: "100%",
+          height: "100%",
+          playerVars: { rel: 0, playsinline: 1 },
+          events: {
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.ENDED) complete(idx);
+            },
+            onError: () => {
+              stage.innerHTML = "";
+              const m = el("div", "msg");
+              m.append(el("b", "", "Couldn’t load this YouTube video"),
+                el("span", "", "Check that the video is available for embedding."));
+              stage.append(m);
+            }
           }
+        });
+      };
+
+      if (window.YT && window.YT.Player) {
+        startYouTubePlayer();
+      } else {
+        window.onYouTubeIframeAPIReady = startYouTubePlayer;
+        if (!document.getElementById("youtube-iframe-api")) {
+          const api = document.createElement("script");
+          api.id = "youtube-iframe-api";
+          api.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(api);
         }
-      });
-    }).catch(() => {
-      const m = el("div", "msg");
-      m.append(el("b", "", "YouTube player unavailable"), el("span", "", "Please check your internet connection and reload this page."));
-      if (mount.isConnected) stage.append(m);
-    });
+      }
+    }
   } else {
     const v = el("video"); v.controls = true; v.preload = "metadata"; v.src = file;
     let maxT = 0;
