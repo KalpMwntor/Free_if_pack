@@ -9,101 +9,197 @@
    "base": "Free_Starter_Pack_01_Comparative_Operators",
    "tutorial": "Free_Starter_Pack_01_Comparative_Operators.mp4",
    "notes": {
-    "summary": "This lesson introduces comparative operators in Excel as the foundation for logical checks and formulas. It covers six comparative operators (less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to) that return TRUE or FALSE values. The lesson sets the stage for learning the IF function by explaining how these operators enable condition-based calculations in Excel.",
+    "summary": "This lesson introduces comparative operators in Excel, which are the foundation for logical functions. Comparative operators include less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to, and they return either TRUE or FALSE values. These logical checks form the basis for the IF function and other logical operations in Excel.",
     "key_points": [
-     "Comparative operators in Excel return TRUE or FALSE values, which are logical data types.",
-     "There are six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to.",
-     "Logical checks using comparative operators form the basis for logical functions in Excel.",
-     "The IF function has three portions: the condition, the true result, and the false result, separated by commas.",
-     "Missing commas in the IF function syntax will cause Excel to return errors."
+     "Comparative operators in Excel return logical values of either TRUE or FALSE",
+     "The six comparative operators are: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to",
+     "Logical is one of the four data types in Excel, containing TRUE and FALSE values",
+     "Comparative operators form the foundation for logical functions like the IF function",
+     "When a comparison returns TRUE, one action occurs; when FALSE, a different action occurs"
     ],
-    "description": "This lesson covers comparative operators in Excel, which return TRUE or FALSE values for use in logical formulas. Learn about the six comparison operators and how they form the foundation for the IF function. The lesson explains the basic structure of the IF function with its three components separated by commas.",
+    "description": "This lesson covers comparative operators in Excel, which return TRUE or FALSE values based on logical checks. Learn about the six comparison operators and how they serve as the foundation for logical functions like IF. These operators enable conditional logic in spreadsheet formulas.",
     "quiz": [
      {
       "question": "What type of value do comparative operators return in Excel?",
       "options": [
-       "Error messages",
        "Numbers only",
+       "Text strings",
        "TRUE or FALSE",
-       "Text strings"
+       "Error values"
       ],
       "answer_index": 2,
-      "explanation": "Comparative operators return logical data types, which are TRUE or FALSE values."
+      "explanation": "Comparative operators return logical values, which are either TRUE or FALSE."
      },
      {
       "question": "How many comparative operators are introduced in this lesson?",
       "options": [
-       "Four",
-       "Five",
-       "Six",
-       "Three"
+       "Six operators",
+       "Five operators",
+       "Three operators",
+       "Four operators"
       ],
-      "answer_index": 2,
+      "answer_index": 0,
       "explanation": "The lesson introduces six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to."
      },
      {
-      "question": "How many portions does the IF function have?",
+      "question": "What is the primary purpose of comparative operators in Excel?",
       "options": [
-       "Three",
-       "Two",
-       "Five",
-       "Four"
+       "To calculate mathematical averages",
+       "To format cells automatically",
+       "To sort data alphabetically",
+       "To perform logical checks that form the basis for logical functions"
       ],
-      "answer_index": 0,
-      "explanation": "The IF function has three portions: the condition, the true result, and the false result."
+      "answer_index": 3,
+      "explanation": "Comparative operators perform logical checks that return TRUE or FALSE values, which form the basis for logical functions like IF."
      },
      {
-      "question": "What separates the three portions of the IF function?",
+      "question": "Which data type in Excel contains TRUE and FALSE values?",
       "options": [
-       "Semicolons",
-       "Periods",
-       "Commas",
-       "Spaces"
-      ],
-      "answer_index": 2,
-      "explanation": "Commas separate the condition, true result, and false result in the IF function, and missing them will cause errors."
-     },
-     {
-      "question": "What happens if you miss commas in the IF function syntax?",
-      "options": [
-       "Excel will return errors",
-       "The function will work normally",
-       "Excel will automatically add them",
-       "Excel will ignore the function"
+       "Logical",
+       "Numeric",
+       "Date",
+       "Text"
       ],
       "answer_index": 0,
-      "explanation": "The lesson explicitly states that without commas, Excel will return errors to you."
+      "explanation": "The logical data type is one of the four data types in Excel and contains TRUE and FALSE values."
+     },
+     {
+      "question": "What happens in logical functions when a comparative operator returns TRUE versus FALSE?",
+      "options": [
+       "The same action occurs regardless of the result",
+       "Different actions occur depending on whether the result is TRUE or FALSE",
+       "The formula displays an error message",
+       "The cell formatting changes color"
+      ],
+      "answer_index": 1,
+      "explanation": "When a comparison returns TRUE, one action happens; when it returns FALSE, a different action occurs, enabling conditional logic."
      }
     ],
     "flashcards": [
      {
-      "front": "What type of values do comparative operators return in Excel?",
-      "back": "Comparative operators in Excel return TRUE or FALSE values, which are logical data types."
+      "front": "What values do comparative operators return in Excel?",
+      "back": "Comparative operators in Excel return logical values of either TRUE or FALSE."
      },
      {
-      "front": "How many comparative operators are there in Excel?",
-      "back": "There are six comparative operators: less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to."
+      "front": "What are the six comparative operators in Excel?",
+      "back": "Less than, less than or equal to, greater than, greater than or equal to, not equal to, and equal to."
      },
      {
-      "front": "What do logical checks with comparative operators enable in Excel?",
-      "back": "Logical checks using comparative operators form the basis for logical functions in Excel."
+      "front": "What data type contains TRUE and FALSE values in Excel?",
+      "back": "Logical is one of the four data types in Excel, containing TRUE and FALSE values."
      },
      {
-      "front": "What are the three portions of the IF function?",
-      "back": "The IF function has three portions: the condition, the true result, and the false result, separated by commas."
+      "front": "What do comparative operators provide the foundation for?",
+      "back": "Comparative operators form the foundation for logical functions like the IF function."
      },
      {
-      "front": "What happens if commas are missing in IF function syntax?",
-      "back": "Missing commas in the IF function syntax will cause Excel to return errors."
+      "front": "What happens when a comparison returns TRUE versus FALSE?",
+      "back": "When a comparison returns TRUE, one action occurs; when FALSE, a different action occurs."
      }
     ]
    }
   },
   {
    "n": 2,
+   "title": "IF Function Format",
+   "base": "Free_Starter_Pack_02_IF_Function_Format",
+   "tutorial": "Free_Starter_Pack_02_IF_Function_Format.mp4",
+   "notes": {
+    "summary": "This lesson explains the structure of the IF function in Excel, which consists of three portions: the condition, the true result, and the false result. Each portion must be separated by commas. Proper comma placement is critical, as missing commas will cause Excel to return errors.",
+    "key_points": [
+     "The IF function has three portions: the condition, the true result, and the false result.",
+     "A comma must be placed after the condition portion.",
+     "A comma must be placed after the true result portion.",
+     "Missing commas in the IF function will cause Excel to return errors.",
+     "Proper comma placement is essential for the IF function to work correctly."
+    ],
+    "description": "This lesson covers the format and structure of the IF function in Excel. You will learn about the three required portions of the function and the importance of proper comma placement to avoid errors.",
+    "quiz": [
+     {
+      "question": "How many portions does the IF function have?",
+      "options": [
+       "Four portions",
+       "Five portions",
+       "Two portions",
+       "Three portions"
+      ],
+      "answer_index": 3,
+      "explanation": "The lesson explicitly states that the IF function has three portions: the condition, the true result, and the false result."
+     },
+     {
+      "question": "What separates the different portions of the IF function?",
+      "options": [
+       "Colons",
+       "Semicolons",
+       "Commas",
+       "Periods"
+      ],
+      "answer_index": 2,
+      "explanation": "The lesson emphasizes that commas must be used to separate the condition, true result, and false result portions."
+     },
+     {
+      "question": "What happens if you miss a comma in the IF function?",
+      "options": [
+       "Excel will automatically add the comma",
+       "Excel will ignore the function",
+       "The function will work normally",
+       "Excel will return errors"
+      ],
+      "answer_index": 3,
+      "explanation": "The lesson clearly states that without commas, Excel will return errors to you."
+     },
+     {
+      "question": "Where should a comma be placed in the IF function structure?",
+      "options": [
+       "Only after the condition",
+       "Before the condition and after the false result",
+       "After the condition and after the true result",
+       "Only after the true result"
+      ],
+      "answer_index": 2,
+      "explanation": "The lesson specifies that a comma must be placed after the condition and another comma after the true result."
+     },
+     {
+      "question": "Why is comma placement emphasized as critical in the IF function?",
+      "options": [
+       "Because commas make the formula easier to read",
+       "Because commas affect the calculation speed",
+       "Because missing commas will cause Excel to return errors",
+       "Because commas are optional but recommended"
+      ],
+      "answer_index": 2,
+      "explanation": "The lesson stresses being very careful with commas because without them, Excel will return errors."
+     }
+    ],
+    "flashcards": [
+     {
+      "front": "What are the three portions of the IF function?",
+      "back": "The IF function has three portions: the condition, the true result, and the false result."
+     },
+     {
+      "front": "Where must a comma be placed in relation to the condition?",
+      "back": "A comma must be placed after the condition portion."
+     },
+     {
+      "front": "Where must a comma be placed after the true result?",
+      "back": "A comma must be placed after the true result portion."
+     },
+     {
+      "front": "What happens if commas are missing in the IF function?",
+      "back": "Missing commas in the IF function will cause Excel to return errors."
+     },
+     {
+      "front": "Why is proper comma placement important in IF functions?",
+      "back": "Proper comma placement is essential for the IF function to work correctly."
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
    "title": "Basic IF Function",
-   "base": "Free_Starter_Pack_02_Basic_IF_Function",
-   "tutorial": "Free_Starter_Pack_02_Basic_IF_Function.mp4",
+   "base": "Free_Starter_Pack_03_Basic_IF_Function",
+   "tutorial": "Free_Starter_Pack_03_Basic_IF_Function.mp4",
    "notes": {
     "summary": "This lesson introduces the IF function in Excel to apply conditional logic to calculations. The tutorial demonstrates how to calculate discounts based on sales values: 2% for sales less than 500 and 5% for sales of 500 or more. The lesson shows the syntax of the IF function with logical tests, true values, and false values, and explains how this automates calculations compared to manual entry.",
     "key_points": [
